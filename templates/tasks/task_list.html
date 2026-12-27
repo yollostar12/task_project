@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<h1>Tasks</h1>
+<!-- Show task controls when there are records; otherwise show a first-task link. -->
+{% if tasks %}
+<ul class="tasks">
+  {% for task in tasks %}
+  <li>
+    <span>
+      <!-- Each checkbox posts only its own task's completion state. The browser
+           submits immediately after a change; an unchecked checkbox is omitted. -->
+      <form method="post" action="{% url 'tasks:toggle_completed' task.pk %}" style="display:inline">
+        <!-- Protect this state-changing request against cross-site form submission. -->
+        {% csrf_token %}
+        <input type="checkbox" name="completed" aria-label="Mark {{ task.title }} completed" {% if task.completed %}checked{% endif %} onchange="this.form.submit()">
+      </form>
+      <!-- Link the title to its detail page and visually distinguish completed work. -->
+      <a href="{% url 'tasks:detail' task.pk %}" {% if task.completed %}class="done"{% endif %}>{{ task.title }}</a>
+      — {% if task.completed %}✔ Completed{% else %}Pending{% endif %}
+    </span>
+    <!-- Keep editing and deletion separate from the quick completion checkbox. -->
+    <span>
+      <a href="{% url 'tasks:update' task.pk %}">Edit</a> ·
+      <a href="{% url 'tasks:delete' task.pk %}">Delete</a>
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<!-- An empty list offers a direct path to create the first task. -->
+<p>No tasks yet. <a href="{% url 'tasks:create' %}">Add your first task</a>.</p>
+{% endif %}
+{% endblock %}

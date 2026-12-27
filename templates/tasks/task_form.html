@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<!-- The same form template handles both creation and editing. -->
+<form method="post" novalidate>
+  <!-- Django validates fields server-side; this token protects the POST request. -->
+  {% csrf_token %}
+  <!-- Show form-wide validation errors before the individual fields. -->
+  {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+  <!-- Render labels, controls, and field-specific validation messages together. -->
+  {% for field in form %}
+  <p class="field">
+    {{ field.label_tag }}<br>
+    {{ field }}
+    {{ field.errors }}
+  </p>
+  {% endfor %}
+  <!-- Return to the task detail after editing, or the list after creating. -->
+  <button class="btn" type="submit">Save</button>
+  <a href="{% if task %}{% url 'tasks:detail' task.pk %}{% else %}{% url 'tasks:list' %}{% endif %}">Cancel</a>
+</form>
+{% endblock %}

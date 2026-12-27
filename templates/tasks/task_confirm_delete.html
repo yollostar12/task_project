@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete task{% endblock %}
+{% block content %}
+<!-- Deletion is intentionally explicit because it cannot be undone. -->
+<h1>Delete task</h1>
+<p>Are you sure you want to delete “<strong>{{ task.title }}</strong>”? This cannot be undone.</p>
+<!-- The view deletes only on POST; simply opening this page is safe. -->
+<form method="post">
+  <!-- Require a valid Django CSRF token for the destructive request. -->
+  {% csrf_token %}
+  <button class="btn danger" type="submit">Delete</button>
+  <a href="{% url 'tasks:detail' task.pk %}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Enable Django's static template tag for the shared logo and banner images. -->
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Keep the layout readable on both desktop and narrow mobile screens. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Todo{% endblock %} · Todo App</title>
+  <style>
+    /* Shared page frame and the application's restrained pink color palette. */
+    body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem;line-height:1.5;color:#222;background:#fff7fa}
+    /* Small branding and navigation area above every page's main content. */
+    nav{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid #ffc7d8;padding-bottom:.5rem;margin-bottom:1rem}
+    .brand{display:flex;margin-right:auto}
+    .brand img{width:3.25rem;height:3.25rem;object-fit:cover;border:1px solid #ffc7d8}
+    /* Preserve the lights artwork's aspect ratio while limiting its height. */
+    .lights-banner{display:block;width:100%;height:auto;max-height:8rem;object-fit:cover;margin-bottom:.5rem}
+    /* Visited/pressed navigation links remain a deeper pink for feedback. */
+    nav a{text-decoration:none;font-weight:600;color:#ad315f}
+    .nav-links a:visited,.nav-links a:active{color:#7f1742}
+    /* Shared content, headings, and links used by all child templates. */
+    main{background:#fff;padding:.75rem;border:1px solid #ffe4ed}
+    h1,h2{color:#ad315f}
+    a{color:#dc4f82}
+    .messages{list-style:none;padding:0}
+    .messages li{background:#ffe4ed;padding:.5rem .75rem;border-radius:4px;margin-bottom:.5rem}
+    /* Validation feedback and completed task text. */
+    .errorlist{color:#b00020;margin:.25rem 0;padding-left:1rem}
+    .done{text-decoration:line-through;color:#777}
+    .btn{display:inline-block;padding:.35rem .8rem;border:1px solid #dc4f82;border-radius:4px;background:#dc4f82;color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+    .btn.danger{background:#a52a58;border-color:#a52a58;color:#fff}
+    /* Compact list rows and form controls shared by task pages. */
+    ul.tasks{padding:0;list-style:none}
+    ul.tasks li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid #eee}
+    p.field{margin:1rem 0}
+    input[type=text],textarea{width:100%;box-sizing:border-box;padding:.4rem;border:1px solid #ffc7d8}
+  </style>
+</head>
+<body>
+  <!-- Shared holiday artwork; Django resolves the file from the static folders. -->
+  <img class="lights-banner" src="{% static 'tasks/christmas-lights.png' %}" alt="Colorful Christmas lights">
+  <nav>
+    <!-- The logo links back to the task list and has descriptive alternative text. -->
+    <a class="brand" href="{% url 'tasks:list' %}" aria-label="Todo app home">
+      <img src="{% static 'tasks/snoopy.png' %}" alt="Snoopy logo">
+    </a>
+    <!-- Common navigation is kept in the base template so it appears everywhere. -->
+    <div class="nav-links">
+      <a href="{% url 'tasks:list' %}">All tasks</a>
+      <a href="{% url 'tasks:create' %}">+ New task</a>
+    </div>
+  </nav>
+  <!-- Django messages show feedback after create, update, and delete actions. -->
+  {% if messages %}
+  <ul class="messages">{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  <!-- Individual task templates provide the page-specific content in this block. -->
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

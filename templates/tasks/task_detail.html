@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<!-- Display the selected task's data supplied by the detail view. -->
+<h1>{{ task.title }}</h1>
+<p><strong>Status:</strong> {% if task.completed %}Completed{% else %}Not completed{% endif %}</p>
+<p><strong>Created:</strong> {{ task.created_at }}</p>
+<h2>Description</h2>
+<!-- Preserve description line breaks; provide an explicit message when empty. -->
+{% if task.description %}<p>{{ task.description|linebreaksbr }}</p>{% else %}<p><em>No description.</em></p>{% endif %}
+<p>
+  <!-- Actions link to edit, confirmed delete, or back to the complete list. -->
+  <a class="btn" href="{% url 'tasks:update' task.pk %}">Edit</a>
+  <a class="btn danger" href="{% url 'tasks:delete' task.pk %}">Delete</a>
+  <a href="{% url 'tasks:list' %}">Back to list</a>
+</p>
+{% endblock %}
