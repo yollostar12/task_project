@@ -36,4 +36,4 @@ psql -U todo_user -h localhost todo_db -c "SELECT * FROM tasks_todo ORDER BY id;
 Or `python manage.py shell` → `from tasks.models import Todo; Todo.objects.values()`.
 
 ## Routes
-/tasks/ · /tasks/<int:pk>/ · /tasks/new/ · /tasks/<int:pk>/edit/ · /tasks/<int:pk>/delete/
+`/tasks/` · `/tasks/<int:pk>/` · `/tasks/new/` · `/tasks/<int:pk>/edit/` · `/tasks/<int:pk>/delete/`
